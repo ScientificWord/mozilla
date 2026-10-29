@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# Echoes all the environment variables defined by "setup", to allow for visual checking of those results.
+
+echo BASE_DIR=$BASE_DIR
+echo MOZILLAMODE=$MOZILLAMODE
+echo PROD=$PROD
+echo DESTDIR=$DESTDIR
+echo MOZCONFIG=$MOZCONFIG
+echo PROD_COMPUTE=$PROD_COMPUTE
+echo PROD_TEX=$PROD_TEX
+echo longname=$longname
+echo TEMPDEST=$TEMPDEST
+
+
