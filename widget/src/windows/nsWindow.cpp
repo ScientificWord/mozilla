@@ -116,11 +116,20 @@
 #endif
 #endif
 
+// #ifndef WINCE
+// #include <pbt.h>
+// #ifndef PBT_APMRESUMEAUTOMATIC
+// #define PBT_APMRESUMEAUTOMATIC 0x0012
+// #endif
+// #endif
+
 #ifndef WINCE
-#include <pbt.h>
-#ifndef PBT_APMRESUMEAUTOMATIC
-#define PBT_APMRESUMEAUTOMATIC 0x0012
-#endif
+#  if defined(_MSC_VER) && _MSC_VER < 1700
+#    include <pbt.h>
+#  endif
+#  ifndef PBT_APMRESUMEAUTOMATIC
+#    define PBT_APMRESUMEAUTOMATIC 0x0012
+#  endif
 #endif
 
 #include "nsNativeDragTarget.h"
