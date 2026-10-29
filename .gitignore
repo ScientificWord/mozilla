@@ -14,3 +14,8 @@ confdefs.h
 prince/currentProduct
 prince/application.ini
 prince/base/content/productname.inc
+.vscode/launch.json
+mozilla-build/msys/home/barry/.bash_history
+xulrunner/.vscode/launch.json
+mozilla-build/msys/home/barry/.inputrc
+other-licenses - Shortcut.lnk
