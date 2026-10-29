@@ -16,8 +16,8 @@ FRAG_RESOURCES := $(wildcard $(srcdir)/fragments/*.frg)
 CONSTANTS1_RESOURCES := $(wildcard $(srcdir)/fragments/Constants1/*.frg)
 CONSTANTS2_RESOURCES := $(wildcard $(srcdir)/fragments/Constants2/*.frg)
 CONSTANTS3_RESOURCES := $(wildcard $(srcdir)/fragments/Constants3/*.frg)
-# CM2_RESOURCES := $(wildcard $(srcdir)/cm2/*)
-CM_RESOURCES := $(wildcard $(srcdir)/codemirror/*)
+CM2_RESOURCES := $(wildcard $(srcdir)/cm2/*)
+# CM_RESOURCES := $(wildcard $(srcdir)/codemirror/*)
 
 
 libs::	$(CSS_RESOURCES) $(XBL_RESOURCES) $(CM2_RESOURCES) $(CM_RESOURCES) $(ACE_RESOURCES)
@@ -25,8 +25,8 @@ libs::	$(CSS_RESOURCES) $(XBL_RESOURCES) $(CM2_RESOURCES) $(CM_RESOURCES) $(ACE_
 	$(INSTALL)	$(TAGDEF_RESOURCES)	$(FINAL_TARGET)/res/tagdefs
 	$(INSTALL)	$(XML_RESOURCES)	$(FINAL_TARGET)/res/xml
 	$(INSTALL)	$(FRAG_RESOURCES)	$(FINAL_TARGET)/res/fragments
-#	$(INSTALL)  $(CM2_RESOURCES) 	$(FINAL_TARGET)/res/cm2
-	$(INSTALL)  $(CM_RESOURCES) 	$(FINAL_TARGET)/res/codemirror
+	$(INSTALL)  $(CM2_RESOURCES) 	$(FINAL_TARGET)/res/cm2
+#	$(INSTALL)  $(CM_RESOURCES) 	$(FINAL_TARGET)/res/codemirror
 	$(INSTALL)  $(srcdir)/cm2.html  $(FINAL_TARGET)/res/
 	$(INSTALL)	$(ICON_RESOURCES)	$(FINAL_TARGET)/res/css/
 # The next line forces creation of the Constants directory if necessary
