@@ -1,2 +1,2 @@
 rem @echo off
-set MSITEXBIN="c:\Program Files\MiKTeX\miktex\bin\x64"
+set MSITEXBIN="%USERPROFILE%\AppData\Local\Programs\MiKTeX\miktex\bin\x64"
