@@ -10,7 +10,7 @@
 
 usage() {
     cat <<EOF >&2
-Usage: source $(basename "$0") <debug|release> <SW|SWP|SNB> <directory>
+Usage: source $(BASE_DIR "$0") <debug|release> <SW|SWP|SNB> <directory>
 
 Arguments:
   debug|release    Build configuration
@@ -19,7 +19,7 @@ Arguments:
 
 
 Example:
-  source $(basename "$0") release SW ~/Apps
+  source $(BASE_DIR "$0") release SW ~/Apps
 EOF
     return 1
 }
@@ -48,7 +48,7 @@ esac
 [ -d "$3" ] || { echo "Error: '$3' is not a directory" >&2; usage; }
 DESTDIR=$3
 
-echo "Setting environment to build $PROD ($MOZILLAMODE) into $DESTDIR"
+echo "Setting environment to build $PROD ($MOZILLAMODE) into $DESTDIR/$MOZILLAMODE/$PROD"
 
 HOST="windows"
 

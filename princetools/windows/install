@@ -36,22 +36,20 @@ cp -RL xulrunner/dist/bin/.  $TEMPDEST/xulrunner
 # Copy grammar files used in working with mathml grammar
 cp xulrunner/dist/bin/*.gmr $TEMPDEST
    
-# Next is not needed because the entire directory has just been recreated
-# rm -rf $DESTDIR/$PRINCEPROD.exe
 
-echo xulrunner/xulrunner.exe --install-app $TEMPDEST $DESTDIR
+echo xulrunner/xulrunner.exe --install-app $TEMPDEST $DESTDIR/$MOZILLAMODE
 #
 # xulrunner --install-app <directory containing applications.ini> <destination> <destination directory name>
 #
 # This uses the ability of xulrunner to install xulrunner apps.
 cd $BASE_DIR/$MOZILLAMODE/$PROD
 # read -r -p "Press Enter to continue..."
-xulrunner/xulrunner.exe --install-app $TEMPDEST $DESTDIR
+xulrunner/xulrunner.exe --install-app $TEMPDEST $DESTDIR/$MOZILLAMODE
 
-# echo `ls $DESTDIR`
+# echo `ls $DESTDIR/$MOZILLAMODE`
 
 
 echo "The installation is done"
-echo "You can run $longname by executing $DESTDIR/$PROD/$PROD.exe"   
+echo "You can run $longname by executing $DESTDIR/$MOZILLAMODE/$PROD.exe"   
 
  
