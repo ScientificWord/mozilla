@@ -50,6 +50,6 @@ xulrunner/xulrunner.exe --install-app $TEMPDEST $DESTDIR/$MOZILLAMODE
 
 
 echo "The installation is done"
-echo "You can run $longname by executing $DESTDIR/$MOZILLAMODE/$PROD.exe"   
+echo "You can run $longname by executing $DESTDIR/$MOZILLAMODE/$PROD/$PROD.exe"   
 
  
