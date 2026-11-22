@@ -4171,7 +4171,7 @@ function msiSetEditMode(mode, editorElement) {
   // must have editor if here!
   var editor = msiGetEditor(editorElement);
   var sourceIframe = document.getElementById("content-source");
-  sourceIframe.setAttribute("src", "resource://app/res/cm2.html");
+  var sourceEditor = sourceIframe.contentWindow.gEditor;
 
   // Switch the UI mode before inserting contents
   //   so user can't type in source window while new window is being filled
@@ -4276,8 +4276,8 @@ function msiSetEditMode(mode, editorElement) {
 	  // Clear out the string buffers
 	  msiClearSource(editorElement);
 	  editorElement.contentWindow.focus();
-		msiSetAllTagsMode(editor, mode == kDisplayModeAllTags)
 	}
+  msiSetAllTagsMode(editor, mode == kDisplayModeAllTags);
 }
 
 
