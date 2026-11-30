@@ -292,7 +292,7 @@ pref("swp.savetoweb.cssurl", "https://www.mackichan.com/supportfiles/6.0/css/");
 pref("swp.openlastfile", false);
 pref("swp.lastfilesaved", "");
 pref("swp.firstrun", false);
-pref("swp.userwantspauseaftercompile", true);
+pref("swp.userwantspauseaftercompile", false);
 pref("font.mathfont-family", "MathJax_Math, XITS Math, Symbol, DejaVu Sans, Cambria Math, Asana Math");
 
 #ifdef USE_MOZILLA_UPDATES
