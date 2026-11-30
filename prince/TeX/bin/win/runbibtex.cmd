@@ -30,4 +30,3 @@ bibtex main
 echo done > sentinel
 echo TEXMF_HOME=%TEXMF_HOME% BIBINPUTS=%BIBINPUTS% > trace
 endlocal
-if defined SWPDEBUG pause

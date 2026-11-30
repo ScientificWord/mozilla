@@ -6,4 +6,8 @@ set path="%MSITEXBIN%";%path%
 lualatex -interaction=batchmode -shell-escape %3
 echo done > sentinel
 popd
-if defined SWPDEBUG pause
+if "%6"=="--pause" (
+  echo Press any key to close this window...
+  pause >nul
+)
+exit

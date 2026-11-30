@@ -4,9 +4,7 @@ Components.utils.import("resource://app/modules/msiEditorDefinitions.jsm");
 #include ../productname.inc
 #include ../shortName.inc
 
-var theProcess;
-var theIndexProcess;
-var theBibTeXProcess;
+var proc;
 var passData;
 var compileInfo;
 var showdialog;
@@ -14,8 +12,32 @@ var previewPDF;
 var os = getOS(window);
 var sentinel = null;
 var blocking = false; // set whether blocking or not.
+var finalpause = false; // set whether to pause after the final pass or not.
 var timer = Components.classes["@mozilla.org/timer;1"]
                     .createInstance(Components.interfaces.nsITimer);
+
+function getFinalPause()
+{
+  var prefs = GetPrefs();
+  finalpause = prefs.getBoolPref("swp.userwantspauseaftercompile");
+  return finalpause;
+}
+
+function runPass(executable, passArgs, pauseAfter)
+{
+  if (os == "win") {
+    var commandArgs = ["/c", "start", "Processing TeX", "/wait", executable.path];
+    var executableArgs = passArgs.slice();
+    if (pauseAfter && finalpause)
+      executableArgs.splice(5, 0, "--pause");
+    commandArgs = commandArgs.concat(executableArgs);
+    proc.run(false, commandArgs, commandArgs.length);
+  } else {
+    var process = Components.classes["@mozilla.org/process/util;1"].createInstance(Components.interfaces.nsIProcess);
+    process.init(executable);
+    process.run(blocking, passArgs, passArgs.length);
+  }
+}
 
 var timerCallback =
 {
@@ -36,18 +58,18 @@ var timerCallback =
           sentinel.remove(false);
           if (passData.runBibTeX)
           {
-            theBibTeXProcess.run(blocking, passData.args, passData.args.length);
+            runPass(passData.bibtexexe, passData.args);
             passData.runBibTeX = false;
           }
           else if (passData.runMakeIndex)
           {
-            theIndexProcess.run(blocking, passData.args, passData.args.length);
+            runPass(passData.indexexe, passData.args);
             passData.runMakeIndex = false;
           }
           else
           {
             passData.passCounter++;
-            theProcess.run(blocking, passData.args, passData.args.length);
+            runPass(passData.file, passData.args, passData.passCounter >= passData.passCount);
           }
         }
         else{
@@ -104,30 +126,28 @@ function initForSilentCompile(aPassData, aCompileInfo, aShowdialog, callbackFn) 
   sentinel.initWithPath(passData.outputDir);
   sentinel.append("sentinel");
   if (sentinel.exists()) sentinel.remove(false);
-  theProcess = Components.classes["@mozilla.org/process/util;1"].createInstance(Components.interfaces.nsIProcess);
-  theProcess.init(passData.file);
-  if (passData.runMakeIndex) {
-    theIndexProcess = Components.classes["@mozilla.org/process/util;1"].createInstance(Components.interfaces.nsIProcess);
-    theIndexProcess.init(passData.indexexe);
-  }
   if (passData.runBibTeX)
   {
-    theBibTeXProcess = Components.classes["@mozilla.org/process/util;1"].createInstance(Components.interfaces.nsIProcess);
-    theBibTeXProcess.init(passData.bibtexexe);
     bibinputs = prefs.getCharPref("swp.bibtex.dir");
     if (bibinputs.length > 0) {
       passData.args.push('-d');
       passData.args.push(bibinputs);
     }
   }
-  Components.utils.reportError("in Init\n");
-  theProcess.run(blocking, passData.args, passData.args.length);
+  if (os == "win") {
+    var cmd = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsILocalFile);
+    cmd.initWithPath("C:\\Windows\\System32\\cmd.exe");
+    proc = Components.classes["@mozilla.org/process/util;1"].createInstance(Components.interfaces.nsIProcess);
+    proc.init(cmd);
+  }
+  runPass(passData.file, passData.args, passData.passCounter >= passData.passCount);
   timer.initWithCallback( timerCallback, 250, 1);
 }
 
 function Init()
 {
 //  var prefs = GetPrefs();
+  finalpause = getFinalPause();
   passData = window.arguments[0];
   passData.passCounter = 1;
   compileInfo = window.arguments[1];
@@ -163,14 +183,18 @@ function setProgressStatement(done)
 
 function onCancel()
 {
-  if (timer) timer.cancel();
-  timer=null;
-  if (sentinel.exists()) sentinel.remove(false);
-  theProcess = null;
-  Components.utils.reportError("in onCancel\n");
-  SaveWindowLocation();
-  top.document.commandDispatcher.focusedWindow.focus();
-  window.close();
+  try {
+    if (timer) timer.cancel();
+    timer=null;
+    if (sentinel.exists()) sentinel.remove(false);
+    Components.utils.reportError("in onCancel\n");
+    SaveWindowLocation();
+    var focusedWindow = top.document.commandDispatcher.focusedWindow;
+    if (focusedWindow)
+      focusedWindow.focus();
+  } finally {
+    window.close();
+  }
   return true;
 }
 
@@ -181,7 +205,6 @@ function onAccept()
     if (timer) timer.cancel();
     timer=null;
     if (sentinel && sentinel.exists()) sentinel.remove(false);
-    theProcess = null;
     Components.utils.reportError("in onAccept\n");
     SaveWindowLocation();
   }
