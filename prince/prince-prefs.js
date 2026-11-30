@@ -55,7 +55,7 @@ pref("editor.publish.",                      "");
 pref("editor.resizing.preserve_ratio",       true);
 pref("editor.save_associated_files",         true);
 pref("editor.text_color",                   "#000000");
-# pref("editor.throbber.url","chrome://editor-region/locale/region.properties");
+//  pref("editor.throbber.url","chrome://editor-region/locale/region.properties");
 pref("accessibility.typeaheadfind.flashBar", 0);
 pref("editor.use_background_image",         false);
 pref("editor.use_custom_default_colors", 1);
@@ -291,7 +291,8 @@ pref("swp.savetoweb.mathjaxsrc", "https://cdnjs.cloudflare.com/ajax/libs/mathjax
 pref("swp.savetoweb.cssurl", "https://www.mackichan.com/supportfiles/6.0/css/");
 pref("swp.openlastfile", false);
 pref("swp.lastfilesaved", "");
-pref("swp.firstrun", true);
+pref("swp.firstrun", false);
+pref("swp.userwantspauseaftercompile", true);
 pref("font.mathfont-family", "MathJax_Math, XITS Math, Symbol, DejaVu Sans, Cambria Math, Asana Math");
 
 #ifdef USE_MOZILLA_UPDATES
