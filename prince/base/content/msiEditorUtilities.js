@@ -581,7 +581,8 @@ function finalThrow(message, moremessage) {
   var checkBool = {};
   var button = prompts.confirmEx(null, GetString('commandfailed'), message, flags, '', GetString('moreinfo'), '', null, checkBool);
   if (button === 1)
-    prompts.alert(null, GetString('moredetails'), moremessage);
+    prompts.alert(null, GetString('moredetails'),
+      moremessage + '\n File: ' + e.fileName + '\n Line: ' + e.lineNumber );
 }
 
 function cmdFailString(command) {
