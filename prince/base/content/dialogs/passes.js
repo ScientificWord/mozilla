@@ -19,7 +19,7 @@ var timer = Components.classes["@mozilla.org/timer;1"]
 function getFinalPause()
 {
   var prefs = GetPrefs();
-  finalpause = prefs.getBoolPref("swp.userwantspauseaftercompile");
+  finalpause = prefs.getBoolPref("swp.user_wants_pause_after_compile");
   return finalpause;
 }
 

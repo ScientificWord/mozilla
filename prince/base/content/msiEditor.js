@@ -169,12 +169,9 @@ function onsaveMetaData(doc) {
   var datetime = dt.toString();
   node.setAttribute("lastrevised", datetime);
   // Also set product and version being used to save this document
-  var product = "Scientific WorkPlace";
+  var product = "Scientific Word";
 #ifdef PROD_SWP
   product = "Scientific WorkPlace";
-#endif
-#ifdef PROD_SW
-  product = "Scientific Word";
 #endif
 #ifdef PROD_SNB
   product = "Scientific Notebook";
@@ -309,14 +306,15 @@ function msiInitializeEditorForElement(editorElement, initialText, bWithContaini
 #ifdef PROD_COMPUTE
     if (msiSetupMSIComputeMenuCommands) msiSetupMSIComputeMenuCommands(editorElement);
 #endif
-#ifndef PROD_SNB
+#ifdef PROD_TEX
    if ("msiSetupMSITypesetMenuCommands" in window) {
       msiSetupMSITypesetMenuCommands(editorElement);
       msiSetupMSITypesetInsertMenuCommands(editorElement);
   }
 #endif
   } catch (e) {
-    throw new MsiException('msiInitializeEditorForElement', e);
+    throw new 
+    MsiException('msiInitializeEditorForElement', e);
   }
 }
 
@@ -1181,13 +1179,11 @@ function msiEditorDocumentObserver(editorElement) {
         }
         if (bIsRealDocument) {
           // Convert graphics
-          var product;
+          var product = "sw";
 #ifdef PROD_SWP
             product = "swp";
 #endif
-#ifdef PROD_SW
-            product = "sw";
-#endif
+
 #ifdef PROD_SNB
             product = "snb";
 #endif
@@ -1364,7 +1360,7 @@ function copyAndLoadWelcomeDoc() {
     try {
       sourceFile.copyTo(docdir, welcomeLeaf);
     }
-    catch(e) {
+    catch(e) {      
       // if the file already existed its ok to go on
       if (!doc.exists()) {
         return null;
@@ -1466,7 +1462,7 @@ function msiLoadInitialDocument(editorElement, bTopLevel) {
     if (theArgs) {
       charset = theArgs.getAttribute("charset");
       isShell = theArgs.getAttribute("isShell") == "true";
-      editorElement.isShellFile == isShell;
+      editorElement.isShellFile = isShell;
       initMarker = theArgs.getAttribute("initialMarker");
       if (initMarker && initMarker.length)
         editorElement.initialMarker = initMarker;
@@ -4141,9 +4137,10 @@ function KeyPressCallback(aEvent)
           var clipboardSvc = Components.classes["@mozilla.org/widget/clipboard;1"].
                              getService(Components.interfaces.nsIClipboard);
           var xferable = Components.classes["@mozilla.org/widget/transferable;1"].
-                         createInstance(Components.interfaces.nsITransferable);
+            createInstance(Components.interfaces.nsITransferable);
           xferable.addDataFlavor("text/unicode");
-          var s = Components.classes["@mozilla.org/supports-string;1"].createInstance(Components.interfaces.nsISupportsString);
+          var s = Components.classes["@mozilla.org/supports-string;1"].
+            createInstance(Components.interfaces.nsISupportsString);
           s.data = selection;
           xferable.setTransferData("text/unicode", s, selection.length * 2);
           clipboardSvc.setData(xferable, null, Components.interfaces.nsIClipboard.kGlobalClipboard);
@@ -4214,15 +4211,13 @@ function msiSetEditMode(mode, editorElement) {
     var lastEditableChild = editor.document.body.lastChild;
     if (lastEditableChild.nodeType == Node.TEXT_NODE)
       lastEditableChild.data = lastEditableChild.data.replace(/\s*$/, "\n");
-    var sourceEditor = sourceIframe.contentWindow.gEditor;
     sourceEditor.setValue(source.replace(/\r\n/g, "\n").replace(/\r/g, "\n"));
     sourceIframe.focus();
     sourceEditor.refresh();
     sourceEditor.focus();
     MarkSelectionInCM(sourceEditor);
     sourceIframe.setUserData("oldSource", sourceEditor.getValue(), null);
-  } 
-  else if (previousMode == kDisplayModeSource) {
+  } else if (previousMode == kDisplayModeSource) {
   // Only rebuild document if a change was made in source window
     var historyCount = sourceEditor.historySize();
     if (historyCount.undo > 0) {
@@ -4252,10 +4247,6 @@ function msiSetEditMode(mode, editorElement) {
         } else {
           RebuildFromSource(doc, editorElement);
         }
-        if (editor.document.title != title && ("msiUpdateWindowTitle" in window)) {
-          editor.document.title = title;
-          msiUpdateWindowTitle();
-        }
       } catch (e) {}
       // Get the text for the <title> from the newly-parsed document
       // (must do this for proper conversion of "escaped" characters)
@@ -4268,6 +4259,10 @@ function msiSetEditMode(mode, editorElement) {
           if (titleNode)
             title = titleNode.textContent;
         }
+      }       
+      if (editor.document.title != title && ("msiUpdateWindowTitle" in window)) {
+          editor.document.title = title;
+          msiUpdateWindowTitle();
       }
     }
     buildDefinitions(editor);
@@ -4276,7 +4271,7 @@ function msiSetEditMode(mode, editorElement) {
 	  // Clear out the string buffers
 	  msiClearSource(editorElement);
 	  editorElement.contentWindow.focus();
-	}
+  } else editorElement.contentWindow.focus();
   msiSetAllTagsMode(editor, mode == kDisplayModeAllTags);
 }
 
@@ -4311,7 +4306,7 @@ function msiGetEditorDisplayMode(editorElement) {
     return editorElement.mEditorDisplayMode;
   if ("gEditorDisplayMode" in window)
     return window.gEditorDisplayMode;
-  return kDisplayModeNormal;
+  return kDisplayModeNormal;    
 }
 
 function msiSetAllTagsMode(editor, on) {
