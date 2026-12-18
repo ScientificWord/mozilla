@@ -8,8 +8,10 @@ include $(DEPTH)/config/autoconf.mk
 
 DIRS		=   prnc2ltx mathml ptprince
 
+ifeq (0,1)
 ifneq (,$(filter OS2 WINNT WINCE,$(OS_ARCH)))
 DIRS	+= libtci
+endif
 endif
 
 
